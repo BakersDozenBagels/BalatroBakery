@@ -2031,6 +2031,31 @@ Balatest.TestPlay {
 		Balatest.assert_eq(G.GAME.current_round.discards_used, 1)
 	end,
 }
+Balatest.TestPlay {
+	name = 'bubble_fruit_reload_in_shop',
+	category = { 'charms', 'bubble_fruit' },
+
+	hands = 5,
+	discards = 5,
+	execute = function()
+		Balatest.hook(_G, 'get_current_pool', function(orig, k, ...)
+			local a, b = orig(k, ...)
+			if k == 'BakeryCharm' then
+				return { 'BakeryCharm_Bakery_BubbleFruit' }, b
+			end
+			return a, b
+		end)
+		Balatest.end_round()
+		Balatest.cash_out()
+		Balatest.reload()
+	end,
+	assert = function()
+		Balatest.assert_eq(G.GAME.current_round.hands_left, 5)
+		Balatest.assert_eq(G.GAME.current_round.discards_left, 5)
+		Balatest.assert_eq(G.GAME.current_round.hands_played, 0)
+		Balatest.assert_eq(G.GAME.current_round.discards_used, 0)
+	end,
+}
 --#endregion
 
 --#region Fractal

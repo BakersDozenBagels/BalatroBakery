@@ -1842,7 +1842,9 @@ Bakery_API.Charm {
 		})
 	end,
 	load = function(self)
-		self:equip()
+		if G.GAME.Bakery_charm == 'BakeryCharm_Bakery_BubbleFruit' then
+			self:equip()
+		end
 	end,
 }
 
