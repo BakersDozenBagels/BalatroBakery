@@ -61,7 +61,14 @@ SMODS.Tag {
 				end
 			end
 
-			if #SMODS.get_attribute_pool 'retrigger' > in_posession[1] then
+			local pool = SMODS.get_attribute_pool 'retrigger'
+			local j_pool = 0
+			for _, v in pairs(pool) do
+				if G.P_CENTERS[v] and G.P_CENTERS[v].set == 'Joker' then
+					j_pool = j_pool + 1
+				end
+			end
+			if j_pool > in_posession[1] then
 				local card = SMODS.create_card {
 					set = 'Joker',
 					area = context.area,

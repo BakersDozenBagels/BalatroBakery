@@ -210,11 +210,12 @@ Balatest.TestPlay {
 	no_auto_start = true,
 	blind = 'bl_Bakery_Qof',
 	execute = function()
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
 		Balatest.skip_blind 'tag_Bakery_DownTag'
 		Balatest.start_round()
 	end,
 	assert = function()
-		Balatest.assert_eq(#G.GAME.tags, 0)
+		Balatest.assert_eq(#G.GAME.tags, 1)
 		Balatest.assert_eq(#G.hand.cards, 52)
 
 		for k, v in pairs(G.hand.cards) do
@@ -231,8 +232,12 @@ Balatest.TestPlay {
 
 	hand_size = 100,
 	jokers = { 'j_luchador' },
+	no_auto_start = true,
 	blind = 'bl_Bakery_Qof',
 	execute = function()
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
+		Balatest.start_round()
 		Balatest.sell(function()
 			return G.jokers.cards[1]
 		end)
@@ -254,8 +259,12 @@ Balatest.TestPlay {
 
 	hand_size = 1,
 	jokers = { 'j_luchador' },
+	no_auto_start = true,
 	blind = 'bl_Bakery_Qof',
 	execute = function()
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
+		Balatest.start_round()
 		Balatest.sell(function()
 			return G.jokers.cards[1]
 		end)

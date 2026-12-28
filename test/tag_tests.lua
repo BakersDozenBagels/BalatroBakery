@@ -421,11 +421,12 @@ Balatest.TestPlay {
 	no_auto_start = true,
 	blind = 'bl_serpent',
 	execute = function()
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
 		Balatest.skip_blind 'tag_Bakery_DownTag'
 		Balatest.start_round()
 	end,
 	assert = function()
-		Balatest.assert_eq(#G.GAME.tags, 0)
+		Balatest.assert_eq(#G.GAME.tags, 1)
 		Balatest.assert(G.GAME.blind.disabled)
 	end,
 }
@@ -436,11 +437,12 @@ Balatest.TestPlay {
 	no_auto_start = true,
 	blind = 'bl_final_vessel',
 	execute = function()
+		Balatest.skip_blind 'tag_Bakery_BlankTag'
 		Balatest.skip_blind 'tag_Bakery_DownTag'
 		Balatest.start_round()
 	end,
 	assert = function()
-		Balatest.assert_eq(#G.GAME.tags, 0)
+		Balatest.assert_eq(#G.GAME.tags, 1)
 		Balatest.assert(G.GAME.blind.disabled)
 	end,
 }
